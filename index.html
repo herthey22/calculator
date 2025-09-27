@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="cal.css">
+</head>
+
+<body>
+    <div class="calculator">
+        <h1>Simple Calculator</h1>
+
+        <!-- Display -->
+        <input type="text" id="display" disabled placeholder="0">
+
+        <!-- First Number -->
+        <div class="form-group">
+            <label for="num1">First Number:</label>
+            <input type="number" id="num1" step="any" placeholder="Enter first number" oninput="updateDisplay()">
+        </div>
+
+        <!-- Operation -->
+        <div class="form-group">
+            <label for="operation">Operation:</label>
+            <select id="operation" onchange="updateDisplay()">
+                <option value="">Select operation</option>
+                <option value="+">Addition (+)</option>
+                <option value="-">Subtraction (-)</option>
+                <option value="*">Multiplication (×)</option>
+                <option value="/">Division (÷)</option>
+            </select>
+        </div>
+
+        <!-- Second Number -->
+        <div class="form-group">
+            <label for="num2">Second Number:</label>
+            <input type="number" id="num2" step="any" placeholder="Enter second number" oninput="updateDisplay()">
+        </div>
+
+        <!-- Calculate Button -->
+        <button onclick="calculate()"> Calculate</button>
+
+        <!-- Music Button -->
+        <button id="musicBtn" onclick="toggleMusic()">🎵 Toggle Music</button>
+
+        <!-- Music -->
+        <audio id="music" loop>
+            <source src="./happy-plucked-strings-sound-effect-no-copyright-338981.mp3" type="audio/mp3">
+            Your browser does not support audio.
+        </audio>
+    </div>
+
+    <script src="cal.js"></script>
+</body>
+
+</html>
